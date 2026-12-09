@@ -1,5 +1,10 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { ALLOWED_TONES } from './prompt.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 
 /**
  * Validate and normalize the incoming /support/reply payload.
@@ -58,6 +63,7 @@ export function createApp({ generateReply }) {
 
   const app = express();
   app.use(express.json());
+  app.use(express.static(PUBLIC_DIR));
 
   // Return clean JSON 400 when the client sends malformed JSON.
   app.use((err, _req, res, next) => {

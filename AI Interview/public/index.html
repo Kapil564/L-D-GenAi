@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Interview Evaluator</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="studio">
+    <header class="studio-bar">
+      <div class="studio-brand">
+        <span class="pill">TECHNICAL ASSESSMENT STUDIO</span>
+        <h1>AI Interview Evaluator</h1>
+      </div>
+      <div class="studio-meta">
+        <code>POST /interview/evaluate</code>
+        <div class="presets" role="group" aria-label="Sample interview questions">
+          <button type="button" class="preset-btn" data-preset="closure">JS Closure</button>
+          <button type="button" class="preset-btn" data-preset="sqlIndex">SQL Indexing</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="studio-grid">
+      <section class="pane input-pane" aria-labelledby="form-heading">
+        <div class="pane-header">
+          <h2 id="form-heading">Prompt &amp; Candidate Input</h2>
+        </div>
+
+        <form id="interview-form" action="/interview/evaluate" method="POST" novalidate aria-labelledby="form-heading">
+          <div class="field">
+            <label for="topic">Topic <span aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="topic"
+              name="topic"
+              enterkeyhint="next"
+              required
+              data-error="topic-error"
+            >
+            <div id="topic-error" class="error-msg">
+              <span role="img" aria-label="Error">!</span> Enter an interview topic (e.g. JavaScript, SQL).
+            </div>
+          </div>
+
+          <fieldset class="field fieldset">
+            <legend>Difficulty <span aria-hidden="true">*</span></legend>
+            <div class="radio-group">
+              <label class="radio-option" for="diff-beginner">
+                <input type="radio" id="diff-beginner" name="difficulty" value="beginner" checked>
+                <span>Beginner</span>
+              </label>
+              <label class="radio-option" for="diff-intermediate">
+                <input type="radio" id="diff-intermediate" name="difficulty" value="intermediate">
+                <span>Intermediate</span>
+              </label>
+              <label class="radio-option" for="diff-advanced">
+                <input type="radio" id="diff-advanced" name="difficulty" value="advanced">
+                <span>Advanced</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="question">Interview Question <span aria-hidden="true">*</span></label>
+            <textarea
+              id="question"
+              name="question"
+              rows="3"
+              required
+              data-error="question-error"
+            ></textarea>
+            <div id="question-error" class="error-msg">
+              <span role="img" aria-label="Error">!</span> Enter the interview question.
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="candidateAnswer">Candidate Answer <span aria-hidden="true">*</span></label>
+            <textarea
+              id="candidateAnswer"
+              name="candidateAnswer"
+              rows="4"
+              required
+              data-error="candidateAnswer-error"
+            ></textarea>
+            <div id="candidateAnswer-error" class="error-msg">
+              <span role="img" aria-label="Error">!</span> Enter the candidate's answer.
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="referenceAnswer">Reference Answer (optional)</label>
+            <span id="ref-hint" class="hint">Leave blank to evaluate without a reference answer.</span>
+            <textarea
+              id="referenceAnswer"
+              name="referenceAnswer"
+              rows="2"
+              aria-describedby="ref-hint"
+            ></textarea>
+          </div>
+
+          <div class="actions">
+            <button type="submit" id="submit-btn" class="primary-btn">Evaluate Answer</button>
+            <button type="reset" class="secondary-btn">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="pane output-pane" aria-labelledby="response-heading">
+        <div class="pane-header">
+          <h2 id="response-heading">Rubric &amp; Feedback</h2>
+          <span id="status-badge" class="badge" role="status" aria-live="polite">Idle</span>
+        </div>
+
+        <div id="error-banner" class="alert" role="alert" hidden></div>
+
+        <div id="output-box" class="output-box" tabindex="-1">
+          <p class="placeholder-text">Submit an interview question and candidate answer to inspect the evaluation.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/main.js" defer></script>
+</body>
+</html>

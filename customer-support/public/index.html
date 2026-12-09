@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Support Reply Tester</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">Support Desk &middot; POST /support/reply</p>
+        <h1>Customer Support Reply Tester</h1>
+        <p class="subtitle">Draft and verify policy-grounded customer replies across tones.</p>
+      </div>
+      <div class="presets" role="group" aria-label="Sample complaints">
+        <button type="button" class="preset-btn" data-preset="damaged">Damaged item</button>
+        <button type="button" class="preset-btn" data-preset="lateReturn">Late return</button>
+        <button type="button" class="preset-btn" data-preset="injection">Prompt injection</button>
+      </div>
+    </header>
+
+    <aside class="policy-strip" aria-label="Company policy reference">
+      <strong>Policy Guardrails:</strong>
+      <span>7-day return window</span>
+      <span>5–7 business day refunds</span>
+      <span>Damaged items replaced after verification</span>
+      <span>Cancel only before shipment</span>
+    </aside>
+
+    <div class="ticket-stack">
+      <section class="panel" aria-labelledby="form-heading">
+        <div class="panel-header">
+          <h2 id="form-heading">Incoming Customer Ticket</h2>
+        </div>
+
+        <form id="support-form" action="/support/reply" method="POST" novalidate aria-labelledby="form-heading">
+          <div class="form-row">
+            <div class="field">
+              <label for="customerName">Customer Name <span aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="customerName"
+                name="customerName"
+                autocomplete="name"
+                enterkeyhint="next"
+                required
+                data-error="customerName-error"
+              >
+              <div id="customerName-error" class="error-msg">
+                <span role="img" aria-label="Error">!</span> Enter a customer name.
+              </div>
+            </div>
+
+            <fieldset class="field fieldset">
+              <legend>Reply Tone <span aria-hidden="true">*</span></legend>
+              <div class="radio-group">
+                <label class="radio-option" for="tone-professional">
+                  <input type="radio" id="tone-professional" name="tone" value="professional" checked>
+                  <span>Professional</span>
+                </label>
+                <label class="radio-option" for="tone-friendly">
+                  <input type="radio" id="tone-friendly" name="tone" value="friendly">
+                  <span>Friendly</span>
+                </label>
+                <label class="radio-option" for="tone-apologetic">
+                  <input type="radio" id="tone-apologetic" name="tone" value="apologetic">
+                  <span>Apologetic</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="field">
+            <label for="complaint">Customer Complaint <span aria-hidden="true">*</span></label>
+            <span id="complaint-hint" class="hint">Describe the customer's issue or paste a test scenario.</span>
+            <textarea
+              id="complaint"
+              name="complaint"
+              rows="4"
+              required
+              aria-describedby="complaint-hint"
+              data-error="complaint-error"
+            ></textarea>
+            <div id="complaint-error" class="error-msg">
+              <span role="img" aria-label="Error">!</span> Enter a customer complaint.
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" id="submit-btn" class="primary-btn">Generate Reply</button>
+            <button type="reset" class="secondary-btn">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel reply-panel" aria-labelledby="response-heading">
+        <div class="panel-header">
+          <h2 id="response-heading">Drafted Agent Reply</h2>
+          <span id="status-badge" class="badge" role="status" aria-live="polite">Idle</span>
+        </div>
+
+        <div id="error-banner" class="alert" role="alert" hidden></div>
+
+        <div id="output-box" class="output-box" tabindex="-1">
+          <p class="placeholder-text">Submit a complaint above to preview the policy-grounded reply.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/main.js" defer></script>
+</body>
+</html>

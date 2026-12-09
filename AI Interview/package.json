@@ -1,0 +1,21 @@
+{
+  "name": "ai-interview",
+  "version": "1.0.0",
+  "description": "AI Interview Feedback System using LangChain and Gemini",
+  "main": "src/server.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "node src/server.js",
+    "check": "node src/check.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@langchain/google": "latest",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "langchain": "latest"
+  }
+}

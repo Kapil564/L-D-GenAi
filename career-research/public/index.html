@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Research Analyzer</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="briefing">
+    <header class="briefing-header">
+      <div>
+        <p class="eyebrow">Career Intelligence &middot; POST /career/analyze</p>
+        <h1>Career Research Analyzer</h1>
+        <p class="subtitle">Generate a market-grounded skill gap analysis and week-by-week preparation roadmap.</p>
+      </div>
+      <div class="presets" role="group" aria-label="Sample career profiles">
+        <button type="button" class="preset-btn" data-preset="backend">Backend Dev</button>
+        <button type="button" class="preset-btn" data-preset="aiEngineer">AI Engineer</button>
+      </div>
+    </header>
+
+    <section class="config-card" aria-labelledby="form-heading">
+      <div class="section-bar">
+        <h2 id="form-heading">Target Profile</h2>
+      </div>
+
+      <form id="career-form" action="/career/analyze" method="POST" novalidate aria-labelledby="form-heading">
+        <div class="form-grid">
+          <div class="field">
+            <label for="targetRole">Target Role <span aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="targetRole"
+              name="targetRole"
+              enterkeyhint="next"
+              required
+              data-error="targetRole-error"
+            >
+            <div id="targetRole-error" class="error-msg">
+              <span role="img" aria-label="Error">!</span> Enter a target role (e.g. Backend Developer).
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="location">Location <span aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="location"
+              name="location"
+              autocomplete="country-name"
+              enterkeyhint="next"
+              required
+              data-error="location-error"
+            >
+            <div id="location-error" class="error-msg">
+              <span role="img" aria-label="Error">!</span> Enter a target location (e.g. India, Remote).
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="weeksAvailable">Weeks Available (1–52)</label>
+            <input
+              type="text"
+              id="weeksAvailable"
+              name="weeksAvailable"
+              inputmode="numeric"
+              pattern="^([1-9]|[1-4][0-9]|5[0-2])$"
+              enterkeyhint="next"
+              aria-describedby="weeks-hint"
+              data-error="weeksAvailable-error"
+            >
+            <span id="weeks-hint" class="hint">Optional whole number (1–52).</span>
+            <div id="weeksAvailable-error" class="error-msg">
+              <span role="img" aria-label="Error">!</span> Enter a whole number from 1 to 52, or leave blank.
+            </div>
+          </div>
+        </div>
+
+        <div class="form-grid-secondary">
+          <div class="field">
+            <label for="currentSkills">Current Skills</label>
+            <span id="skills-hint" class="hint">Comma-separated list (e.g. JavaScript, Node.js, SQL). Leave blank if starting fresh.</span>
+            <input
+              type="text"
+              id="currentSkills"
+              name="currentSkills"
+              enterkeyhint="done"
+              aria-describedby="skills-hint"
+            >
+          </div>
+
+          <fieldset class="field fieldset">
+            <legend>Experience Level <span aria-hidden="true">*</span></legend>
+            <div class="radio-group">
+              <label class="radio-option" for="exp-fresher">
+                <input type="radio" id="exp-fresher" name="experienceLevel" value="Fresher" checked>
+                <span>Fresher</span>
+              </label>
+              <label class="radio-option" for="exp-mid">
+                <input type="radio" id="exp-mid" name="experienceLevel" value="Mid-level">
+                <span>Mid-level</span>
+              </label>
+              <label class="radio-option" for="exp-senior">
+                <input type="radio" id="exp-senior" name="experienceLevel" value="Senior">
+                <span>Senior</span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="submit-btn" class="primary-btn">Analyze Career Path</button>
+          <button type="reset" class="secondary-btn">Clear</button>
+        </div>
+      </form>
+    </section>
+
+    <article class="report-card" aria-labelledby="response-heading">
+      <div class="section-bar">
+        <h2 id="response-heading">Research Briefing &amp; Roadmap</h2>
+        <span id="status-badge" class="badge" role="status" aria-live="polite">Idle</span>
+      </div>
+
+      <div id="error-banner" class="alert" role="alert" hidden></div>
+
+      <div id="output-box" class="output-box" tabindex="-1">
+        <p class="placeholder-text">Fill in your target role and location above to generate a formatted career briefing.</p>
+      </div>
+    </article>
+  </main>
+
+  <script src="/main.js" defer></script>
+</body>
+</html>
